@@ -1,0 +1,51 @@
+{% raw %}{% extends "base.html" %}{% endraw %}
+
+{% raw %}{% block content %}{% endraw %}
+<div class="text-center py-10">
+    <h1 class="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-4">
+        Bienvenue sur <span class="text-accent">{% raw %}{{ project_name }}{% endraw %}</span>
+    </h1>
+    <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-10">
+        Votre projet Django a été généré avec succès par <strong>dj-maker</strong>. 
+        Sélectionnez une application ci-dessous pour commencer à gérer vos données.
+    </p>
+
+    <!-- Grille des applications -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        
+        {% raw %}{% for app in apps %}{% endraw %}
+        <div class="bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow duration-300 overflow-hidden flex flex-col h-full text-left">
+            <div class="p-6 flex-1">
+                <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Module {% raw %}{{ app.name }}{% endraw %}</h3>
+                <p class="text-sm text-gray-500">
+                    Gérez vos enregistrements et visualisez les données relatives à ce module.
+                </p>
+            </div>
+            
+            <div class="bg-gray-50 px-6 py-4 border-t border-gray-100 mt-auto">
+                <a href="{% raw %}{% url app.url_namespace %}{% endraw %}" class="text-accent font-medium hover:text-accent-hover transition flex items-center gap-1">
+                    Ouvrir l'application
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+        {% raw %}{% empty %}{% endraw %}
+        <div class="col-span-full py-12 text-gray-400 border-2 border-dashed border-gray-200 rounded-xl">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto mb-3 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+            </svg>
+            <p>Aucune application n'a encore été générée.</p>
+            <p class="text-sm mt-1">Utilisez <code>python maker/cli.py add-app</code> pour commencer.</p>
+        </div>
+        {% raw %}{% endfor %}{% endraw %}
+        
+    </div>
+</div>
+{% raw %}{% endblock %}{% endraw %}

@@ -1,0 +1,29 @@
+from django.db import models
+
+class {{ model_name }}(models.Model):
+    """
+    Modèle {{ model_name }}.
+    """
+    {% for field in fields %}
+    {{ field.name }} = models.{{ field.type }}(
+        {%- if field.attributes.get('_target') -%}
+        {{ field.attributes.pop('_target') }},
+        {%- endif -%}
+        {%- for key, value in field.attributes.items() -%}
+        {{ key }}={{ value }}{% if not loop.last %}, {% endif %}
+        {%- endfor -%}
+    )
+    {% endfor %}
+
+    class Meta:
+        verbose_name = "{{ model_name }}"
+        verbose_name_plural = "{{ model_name }}s"
+
+    def __str__(self):
+        # Essaie de retourner le champ 'name' ou 'title' s'ils existent, sinon l'ID
+        {% for field in fields %}
+        {% if field.name in ['title', 'name'] %}
+        return str(self.{{ field.name }})
+        {% endif %}
+        {% endfor %}
+        return f"{{ model_name }} {self.id}"

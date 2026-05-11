@@ -1,0 +1,12 @@
+from django.urls import path
+from . import views
+
+app_name = '{{ app_name }}'
+
+urlpatterns = [
+    path('', views.{{ model_name }}ListView.as_view(), name='{{ model_name_lower }}-list'),
+    path('<int:pk>/', views.{{ model_name }}DetailView.as_view(), name='{{ model_name_lower }}-detail'),
+    path('create/', views.{{ model_name }}CreateView.as_view(), name='{{ model_name_lower }}-create'),
+    path('<int:pk>/update/', views.{{ model_name }}UpdateView.as_view(), name='{{ model_name_lower }}-update'),
+    path('<int:pk>/delete/', views.{{ model_name }}DeleteView.as_view(), name='{{ model_name_lower }}-delete'),
+]

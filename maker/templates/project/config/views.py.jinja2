@@ -1,0 +1,31 @@
+from django.shortcuts import render
+from django.conf import settings
+
+def home_view(request):
+    """
+    Vue de la page d'accueil (Dashboard) qui liste automatiquement 
+    les applications locales installées, en ignorant les apps système.
+    """
+    # Liste des applications à ne pas afficher sous forme de cartes dans le dashboard
+    IGNORED_APPS = ['accounts', 'core', 'common']
+    
+    local_apps = []
+    if hasattr(settings, 'LOCAL_APPS'):
+        for app in settings.LOCAL_APPS:
+            app_name = app.split('.')[-1]
+            
+            # On ignore les apps système
+            if app_name.lower() in IGNORED_APPS:
+                continue
+                
+            local_apps.append({
+                'name': app_name.capitalize(),
+                'url_namespace': f"{app_name}:{app_name}-list"
+            })
+            
+    context = {
+        'project_name': '{{ project_name }}',
+        'apps': local_apps,
+    }
+    
+    return render(request, 'home.html', context)

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% raw %}{% block title %}{% endraw %}{{ project_name }}{% raw %}{% endblock %}{% endraw %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuration Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: '#0f0e0c',
+                        paper: '#f5f1eb',
+                        cream: '#ede8df',
+                        accent: '#c8501a',
+                        'accent-hover': '#d9602a',
+                        'accent-2': '#2a4858',
+                        muted: '#8a8278',
+                        border: '#d6cfc4',
+                    },
+                    fontFamily: {
+                        sans: ['"DM Sans"', 'sans-serif'],
+                        serif: ['"Fraunces"', 'serif'],
+                    },
+                    animation: {
+                        'fade-up': 'fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both',
+                        'slide-in': 'slideIn 0.3s ease both',
+                    },
+                    keyframes: {
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(18px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        slideIn: {
+                            '0%': { opacity: '0', transform: 'translateX(-8px)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        
+        /* ── Grain overlay ── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.55;
+        }
+    </style>
+
+    {% raw %}{% block extra_head %}{% endblock %}{% endraw %}
+</head>
+
+<body class="font-sans bg-paper text-ink min-h-screen flex flex-col overflow-x-hidden relative">
+
+    <nav role="navigation" aria-label="Navigation principale" class="sticky top-0 z-50 h-[64px] bg-accent-2 border-b border-white/10 flex items-center backdrop-blur-md">
+        <div class="max-w-[1200px] mx-auto w-full px-4 md:px-8 flex justify-between items-center">
+            
+            <a href="/" class="font-serif text-[1.1rem] md:text-[1.35rem] font-semibold text-paper no-underline tracking-tight flex items-center gap-[0.6rem] transition-opacity duration-200 hover:opacity-80">
+                <span class="w-[7px] h-[7px] rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+                {{ project_name }}
+            </a>
+
+            <div class="flex items-center gap-1">
+                {% raw %}
+                {% if request.user.is_authenticated %}
+                    <a href="#" class="text-[0.78rem] md:text-[0.82rem] font-medium tracking-wide uppercase text-paper/65 no-underline py-[0.4rem] md:py-[0.45rem] px-[0.65rem] md:px-[0.9rem] rounded transition-all duration-200 hover:text-paper hover:bg-white/10">Mon Profil</a>
+                    <a href="{% url 'accounts:logout' %}" class="text-[0.78rem] md:text-[0.82rem] font-medium tracking-wide uppercase text-paper bg-accent no-underline py-[0.4rem] md:py-[0.45rem] px-[0.65rem] md:px-[0.9rem] rounded transition-all duration-200 hover:bg-accent-hover">Déconnexion</a>
+                {% else %}
+                    <a href="{% url 'accounts:login' %}" class="text-[0.78rem] md:text-[0.82rem] font-medium tracking-wide uppercase text-paper bg-accent no-underline py-[0.4rem] md:py-[0.45rem] px-[0.65rem] md:px-[0.9rem] rounded transition-all duration-200 hover:bg-accent-hover">Connexion</a>
+                {% endif %}
+                {% endraw %}
+            </div>
+        </div>
+    </nav>
+
+    {% raw %}
+    {% if messages %}
+    <div class="max-w-[1200px] w-full mx-auto mt-5 px-4 md:px-8 flex flex-col gap-[0.6rem] z-10" role="alert" aria-live="polite">
+        {% for message in messages %}
+        <div class="animate-slide-in px-5 py-3 rounded-md text-sm flex items-center gap-[0.6rem] border-l-4 
+            {% if message.tags == 'success' %} bg-[#f0faf4] text-[#1a6b3c] border-[#1a6b3c]
+            {% elif message.tags == 'error' %} bg-[#fdf2f0] text-[#b93a2a] border-[#b93a2a]
+            {% elif message.tags == 'warning' %} bg-[#fdf8f0] text-[#92580a] border-[#92580a]
+            {% else %} bg-[#f0f4fd] text-[#2a4880] border-[#2a4880] {% endif %}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endraw %}
+
+    <main id="main-content" class="flex-1 max-w-[1200px] w-full mx-auto px-4 md:px-8 pt-6 md:pt-12 pb-12 md:pb-20 animate-fade-up z-10">
+        <div class="bg-white border border-border rounded-xl p-6 md:p-12 shadow-[0_1px_2px_rgba(0,0,0,0.04),_0_4px_16px_rgba(0,0,0,0.06),_0_16px_48px_rgba(0,0,0,0.04)]">
+            {% raw %}{% block content %}{% endraw %}
+            <!-- Le contenu des vues s'injectera ici -->
+            {% raw %}{% endblock %}{% endraw %}
+        </div>
+    </main>
+
+    <footer class="border-t border-border bg-cream py-6 px-8 mt-auto z-10">
+        <div class="max-w-[1200px] mx-auto flex flex-col md:flex-row justify-between items-center gap-2 md:gap-4 flex-wrap text-center md:text-left">
+            <span class="font-serif italic text-[0.9rem] text-muted">{{ project_name }}</span>
+            <span class="text-[0.78rem] text-muted tracking-wide">© {% raw %}{% now "Y" %}{% endraw %} — Tous droits réservés</span>
+        </div>
+    </footer>
+
+    {% raw %}{% block extra_scripts %}{% endblock %}{% endraw %}
+</body>
+</html>

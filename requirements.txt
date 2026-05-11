@@ -1,0 +1,5 @@
+typer
+questionary
+Jinja2==3.1.6
+rich==15.0.0
+python-dotenv==1.2.2

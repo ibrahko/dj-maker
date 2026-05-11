@@ -1,0 +1,25 @@
+from rest_framework import viewsets
+from .models import {{ model_name }}
+from .serializers import {{ model_name }}Serializer
+from . import services
+
+class {{ model_name }}ViewSet(viewsets.ModelViewSet):
+    """
+    Point de terminaison API pour le CRUD de {{ model_name }}.
+    """
+    queryset = {{ model_name }}.objects.all()
+    serializer_class = {{ model_name }}Serializer
+
+    def perform_create(self, serializer):
+        """Délègue la création à la couche de service."""
+        instance = services.create_{{ model_name_lower }}(**serializer.validated_data)
+        # On attache l'instance au serializer pour la réponse HTTP 201
+        serializer.instance = instance
+
+    def perform_update(self, serializer):
+        """Délègue la mise à jour à la couche de service."""
+        instance = services.update_{{ model_name_lower }}(
+            instance=serializer.instance,
+            **serializer.validated_data
+        )
+        serializer.instance = instance

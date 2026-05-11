@@ -1,0 +1,10 @@
+from django.contrib import admin
+from django.urls import path, include
+from . import views
+
+urlpatterns = [
+    path('', views.home_view, name='home'),
+    path('admin/', admin.site.urls),
+    # Les futures routes de tes applications s'ajouteront ici :
+    # path('api/v1/', include('nom_app.urls')),
+]

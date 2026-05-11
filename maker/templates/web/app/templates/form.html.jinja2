@@ -1,0 +1,65 @@
+{% raw %}{% extends "base.html" %}{% endraw %}
+
+{% raw %}{% block content %}{% endraw %}
+<div class="max-w-2xl mx-auto bg-white p-8 rounded-lg shadow-md mt-10">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b pb-2">
+        {% raw %}{% if object %}{% endraw %}
+            Modifier {{ model_name }}
+        {% raw %}{% else %}{% endraw %}
+            Créer un(e) {{ model_name }}
+        {% raw %}{% endif %}{% endraw %}
+    </h2>
+
+    <form method="post" action="" class="space-y-6" id="django-form">
+        {% raw %}{% csrf_token %}{% endraw %}
+        
+        <!-- Le formulaire Django sera rendu ici -->
+        <div class="django-fields">
+            {% raw %}{{ form.as_p }}{% endraw %}
+        </div>
+
+        <div class="flex items-center justify-between pt-4">
+            <a href="{% raw %}{% url '{% endraw %}{{ app_name }}:{{ model_name_lower }}-list{% raw %}' %}{% endraw %}" class="text-gray-500 hover:text-gray-700 font-medium">
+                &larr; Retour à la liste
+            </a>
+            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded focus:outline-none focus:shadow-outline transition duration-150">
+                Sauvegarder
+            </button>
+        </div>
+    </form>
+</div>
+
+<!-- Script léger pour styliser automatiquement les champs générés par form.as_p avec Tailwind -->
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const formDiv = document.querySelector('.django-fields');
+        
+        // Styliser les paragraphes
+        formDiv.querySelectorAll('p').forEach(p => p.classList.add('flex', 'flex-col', 'gap-1', 'mb-4'));
+        
+        // Styliser les labels
+        formDiv.querySelectorAll('label').forEach(label => label.classList.add('text-sm', 'font-semibold', 'text-gray-700'));
+        
+        // Styliser tous les inputs classiques et selects
+        const inputs = formDiv.querySelectorAll('input:not([type="checkbox"]):not([type="radio"]), select, textarea');
+        inputs.forEach(input => {
+            input.classList.add(
+                'w-full', 'px-4', 'py-2', 'border', 'border-gray-300', 'rounded-md', 
+                'focus:outline-none', 'focus:ring-2', 'focus:ring-blue-500', 'focus:border-blue-500', 'transition'
+            );
+        });
+
+        // Styliser les checkboxes
+        const checkboxes = formDiv.querySelectorAll('input[type="checkbox"]');
+        checkboxes.forEach(cb => {
+            cb.classList.add('h-4', 'w-4', 'text-blue-600', 'focus:ring-blue-500', 'border-gray-300', 'rounded', 'mr-2');
+            // Réorganiser le DOM pour les checkboxes (label après l'input)
+            const parent = cb.parentElement;
+            if (parent.tagName === 'LABEL') {
+                parent.classList.remove('flex-col');
+                parent.classList.add('flex-row', 'items-center', 'cursor-pointer');
+            }
+        });
+    });
+</script>
+{% raw %}{% endblock %}{% endraw %}
