@@ -5,8 +5,8 @@ import sys
 
 def main():
     """Run administrative tasks."""
-    # Par défaut, on pointe vers dev.py pour le développement local
-    os.environ.setdefault('DJANGO_SETTINGS_MODULE', '{{ project_name }}.settings.dev')
+    # On utilise 'config' en dur car le générateur crée toujours un dossier 'config/settings'
+    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings.dev')
     try:
         from django.core.management import execute_from_command_line
     except ImportError as exc:

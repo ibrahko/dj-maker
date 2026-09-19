@@ -1,10 +1,28 @@
+"""
+URL configuration for {{ project_name }} project.
+"""
 from django.contrib import admin
 from django.urls import path, include
+
+{% if is_api %}
+from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView, SpectacularRedocView
+{% else %}
 from . import views
+{% endif %}
 
 urlpatterns = [
+    {% if is_api %}
+    # --- Documentation OpenAPI (Swagger & Redoc) ---
+    path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
+    path('api/docs/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
+    path('api/redoc/', SpectacularRedocView.as_view(url_name='schema'), name='redoc'),
+    {% else %}
+    # Route de la page d'accueil générée automatiquement (Mode Web)
     path('', views.home_view, name='home'),
+    {% endif %}
+    
+    # Interface d'administration Django
     path('admin/', admin.site.urls),
-    # Les futures routes de tes applications s'ajouteront ici :
-    # path('api/v1/', include('nom_app.urls')),
+    
+    # --- Routes des applications (Générées par dj-maker) ---
 ]

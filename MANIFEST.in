@@ -1,0 +1,8 @@
+recursive-include maker/templates *
+include README.md
+include LICENSE
+include requirements.txt
+global-exclude __pycache__
+global-exclude *.pyc
+global-exclude *.pyo
+global-exclude .DS_Store
